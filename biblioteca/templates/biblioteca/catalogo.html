@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 > Catalogo Biblioteca </h1 >
+
+<p> Totale libri : {{ totalelibri }} </p> {#Variabile contesto#}
+
+<ul >
+{% for libro in libri %}
+{% if libro.autore == 'Herbert' %}
+ <li > <strong > {{ libro.titolo | upper }} </strong > {#Filtro UPPER #} </li >
+{% else %}
+<li > {{ libro.titolo }} </li >
+{% endif %}
+{% endfor %}
+</ul >
+{% endblock %}

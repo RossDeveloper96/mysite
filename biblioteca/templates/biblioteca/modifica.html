@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Modifica {{ libro.titolo }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Titolo:
+        <input name="titolo" value="{{ libro.titolo }}">
+    </label>
+    <br>
+    <label>Autore:
+        <input name="autore" value="{{ libro.autore }}">
+    </label>
+    <br>
+    <label>Anno:
+        <input type="number" name="anno" value="{{ libro.anno }}">
+    </label>
+    <br>
+    <button>Salva</button>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Lista libri</h1>
+
+<a href="{% url 'aggiungi' %}">Aggiungi libro</a>
+
+<ul>
+    {% for libro in libri %}
+        <li>
+            {{ libro.titolo }} ({{ libro.autore }})
+            <a href="{% url 'modifica' libro.id %}">Modifica</a>
+            <a href="{% url 'elimina' libro.id %}">Elimina</a>
+        </li>
+    {% empty %}
+        <li>Nessun libro disponibile.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

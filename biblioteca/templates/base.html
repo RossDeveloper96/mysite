@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <title>Biblioteca Django</title>
+</head>
+<body> 
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'lista' %}">Libri</a> |
+        <a href="{% url 'catalogo' %}">Catalogo</a> |
+        <a href="{% url 'aggiungi' %}">Aggiungi libro</a>
+        |
+       {% if user.is_authenticated %}
+    Ciao {{ user.username }} |
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer>2026 - Corso Python</footer>
+</body>
+</html>

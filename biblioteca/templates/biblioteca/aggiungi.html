@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Aggiungi Libro</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Titolo: <input name="titolo"></label>
+    <br>
+    <label>Autore: <input name="autore"></label>
+    <br>
+    <label>Anno: <input type="number" name="anno"></label>
+    <br>
+    <button>Aggiungi</button>
+</form>
+{% endblock %}
